@@ -38,6 +38,10 @@ settings:
   content.register_protocol_handler:
     https://mail.google.com?extsrc=mailto&url=%25s: true
     https://mail.proton.me#mailto=%25s: true
+  content.tls.certificate_errors:
+    global: ask
+    https://youtube.com: load-insecurely
+    https://www.youtube.com: load-insecurely
   fonts.default_family:
     global: fira sans
   fonts.default_size:
