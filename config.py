@@ -371,24 +371,19 @@ c.content.blocking.adblock.lists = [
 
 config.load_autoconfig()
 
-def redirect(info: interceptor.Request, domain, new_domain):
-    if info.request_url.host() == domain:
-        new_url = info.request_url
-        new_url.setHost(new_domain)
+def handle_frontend(request: interceptor.Request, blacklist, alternative, whitelist_paths):
+    if request.request_url.host() in blacklist and request.request_url.path() not in whitelist_paths:
+        print(f"Redirecting {request.request_url.host()} to {alternative}")
+        request.request_url.setHost(alternative)
+        request.request_url.setScheme("https")
         try:
-            info.redirect(new_url)
-        except:
+            print(f"Trying to load {request.request_url}")
+            request.redirect(request.request_url)
+        except Exception as e:
+            print(f"Error: {e}")
             pass
 
-def intercept(info: interceptor.Request):
-    redirect(info, "youtube.com", "inv.nadeko.net")
-    redirect(info, "www.youtube.com", "inv.nadeko.net")
-    redirect(info, "m.youtube.com", "inv.nadeko.net")
-    redirect(info, "youtu.be", "inv.nadeko.net")
-    
-    redirect(info, "twitter.com", "nitter.it")
-    redirect(info, "www.twitter.com", "nitter.it")
-    redirect(info, "x.com", "nitter.it")
-    redirect(info, "www.x.com", "nitter.it")
-
-interceptor.register(intercept)
+@interceptor.register
+def rewrite(request: interceptor.Request):
+    handle_frontend(request, ["www.youtube.com", "m.youtube.com", "youtube.com"], "inv.nadeko.net", ["/", ""])
+    handle_frontend(request, ["www.twitter.com", "twitter.com", "x.com", "www.x.com"], "nitter.net", [])
