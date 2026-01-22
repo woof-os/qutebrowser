@@ -388,8 +388,7 @@ def intercept(info: interceptor.Request):
     
     redirect(info, "twitter.com", "nitter.it")
     redirect(info, "www.twitter.com", "nitter.it")
-
-    redirect(info, "reddit.com", "teddit.net")
-    redirect(info, "www.reddit.com", "teddit.net")
+    redirect(info, "x.com", "nitter.it")
+    redirect(info, "www.x.com", "nitter.it")
 
 interceptor.register(intercept)
