@@ -369,6 +369,16 @@ c.content.blocking.adblock.lists = [
 "https://github.com/uBlockOrigin/uAssets/raw/master/filters/unbreak.txt",
 ]
 
+c.colors.webpage.darkmode.enabled = False
+c.colors.webpage.darkmode.algorithm = 'lightness-cielab'
+c.colors.webpage.darkmode.policy.images = 'never'
+config.set('colors.webpage.darkmode.enabled', True, 'https://www.feynmanlectures.caltech.edu/*')
+config.set('colors.webpage.darkmode.enabled', True, 'https://plato.stanford.edu/*')
+
+c.content.user_stylesheets = [
+"~/.config/qutebrowser/styles/gruvbox/gruvbox-all-sites.css",
+]
+
 config.load_autoconfig()
 
 # def handle_frontend(request: interceptor.Request, blacklist, alternative, whitelist_paths):
