@@ -10,29 +10,15 @@ settings:
     global: true
   backend:
     global: webengine
-  content.autoplay:
-    global: false
   content.blocking.enabled:
     global: true
+    https://api.lulu.com: false
   content.blocking.method:
     global: adblock
+  content.cookies.accept:
+    global: no-3rdparty
   content.geolocation:
     https://www.speedtest.net: true
-  content.headers.user_agent:
-    global: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like
-      Gecko) Chrome/120.0.0.0 Safari/537.36
-  content.javascript.clipboard:
-    https://account.proton.me: access-paste
-    https://aur.archlinux.org: access-paste
-    https://chat.deepseek.com: access-paste
-    https://dash.cloudflare.com: access-paste
-    https://discord.com: access-paste
-    https://github.com: access-paste
-    https://my.noip.com: access-paste
-    https://one.dash.cloudflare.com: access-paste
-    https://qrscanner.net: access-paste
-    https://stackoverflow.com: access-paste
-    https://vercel.com: access-paste
   content.notifications.enabled:
     https://web.whatsapp.com: true
   content.register_protocol_handler:
@@ -40,8 +26,8 @@ settings:
     https://mail.proton.me#mailto=%25s: true
   content.tls.certificate_errors:
     global: ask
-    https://youtube.com: load-insecurely
-    https://www.youtube.com: load-insecurely
+    # https://www.youtube.com: load-insecurely
+    # https://youtube.com: load-insecurely
   fonts.default_family:
     global: fira sans
   fonts.default_size:

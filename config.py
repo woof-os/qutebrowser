@@ -371,19 +371,19 @@ c.content.blocking.adblock.lists = [
 
 config.load_autoconfig()
 
-def handle_frontend(request: interceptor.Request, blacklist, alternative, whitelist_paths):
-    if request.request_url.host() in blacklist and request.request_url.path() not in whitelist_paths:
-        print(f"Redirecting {request.request_url.host()} to {alternative}")
-        request.request_url.setHost(alternative)
-        request.request_url.setScheme("https")
-        try:
-            print(f"Trying to load {request.request_url}")
-            request.redirect(request.request_url)
-        except Exception as e:
-            print(f"Error: {e}")
-            pass
-
-@interceptor.register
-def rewrite(request: interceptor.Request):
-    handle_frontend(request, ["www.youtube.com", "m.youtube.com", "youtube.com"], "inv.nadeko.net", ["/", ""])
-    handle_frontend(request, ["www.twitter.com", "twitter.com", "x.com", "www.x.com"], "nitter.net", [])
+# def handle_frontend(request: interceptor.Request, blacklist, alternative, whitelist_paths):
+#     if request.request_url.host() in blacklist and request.request_url.path() not in whitelist_paths:
+#         print(f"Redirecting {request.request_url.host()} to {alternative}")
+#         request.request_url.setHost(alternative)
+#         request.request_url.setScheme("https")
+#         try:
+#             print(f"Trying to load {request.request_url}")
+#             request.redirect(request.request_url)
+#         except Exception as e:
+#             print(f"Error: {e}")
+#             pass
+#
+# @interceptor.register
+# def rewrite(request: interceptor.Request):
+#     handle_frontend(request, ["www.youtube.com", "m.youtube.com", "youtube.com"], "inv.nadeko.net", ["/", ""])
+#     handle_frontend(request, ["www.twitter.com", "twitter.com", "x.com", "www.x.com"], "nitter.net", [])
