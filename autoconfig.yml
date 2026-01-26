@@ -21,6 +21,8 @@ settings:
     global: no-3rdparty
   content.geolocation:
     https://www.speedtest.net: true
+  content.javascript.clipboard:
+    https://github.com: access-paste
   content.notifications.enabled:
     https://web.whatsapp.com: true
   content.register_protocol_handler:
