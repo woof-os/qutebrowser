@@ -19,14 +19,6 @@ settings:
     global: adblock
   content.cookies.accept:
     global: no-3rdparty
-  content.geolocation:
-    https://www.speedtest.net: true
-  content.javascript.clipboard:
-    https://chat.deepseek.com: access-paste
-    https://discord.com: access-paste
-    https://git.lolcat.ca: access-paste
-    https://github.com: access-paste
-    https://vercel.com: access-paste
   content.notifications.enabled:
     https://web.whatsapp.com: true
   content.register_protocol_handler:
